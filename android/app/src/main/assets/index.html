@@ -247,7 +247,7 @@ function cfB(h){const m={};let w=0,p=0;h.forEach(t=>{if(isW(t))w++;else{const k=
  Object.values(m).forEach(a=>{p+=a.length>>1;if(a.length&1)sg.push(a[0])});sg.sort((a,b)=>b-a);while(w&&sg.length){sg.shift();w--;p++}p+=w>>1;const l=sg.reduce((a,b)=>a+b,0)+(w&1?S.ok.n:0);return p>=4?l:-1}
 const lo=h=>h.length>14?Math.min(...h.map((_,i)=>solve(h.filter((_,j)=>j!=i)))):solve(h);
 const hand=p=>p?S.h[p]:S.rack.filter(Boolean).concat(S.hold||[]);
-function start(){setTimeout(()=>musUpd(),50);NM=['',...POOL.slice().sort(()=>Math.random()-.5).slice(0,3)];G.chips-=250;upd();S={r:1,tot:[0,0,0,0]};$('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';newRound()}
+function start(){clearSave();NOSAVE=0;setTimeout(()=>musUpd(),50);NM=['',...POOL.slice().sort(()=>Math.random()-.5).slice(0,3)];G.chips-=250;upd();S={r:1,tot:[0,0,0,0]};$('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';newRound()}
 function newRound(){
  // bot names are picked once in start() and stay the same for all 11 rounds
  const d=[];for(let k=0;k<2;k++)for(let c=0;c<4;c++)for(let n=1;n<=13;n++)d.push({c,n});
@@ -320,6 +320,15 @@ L.en.neterr='Could not connect to the server';L.tr.neterr='Sunucuya bağlanılam
 L.en.shareC='Share this code with your friends – empty seats are filled with bots';L.tr.shareC='Bu kodu arkadaşlarınla paylaş – boş yerlere bot oturur';L.de.shareC='Teile den Code mit deinen Freunden – leere Plätze bekommen Bots';
 L.en.qwait='Looking for players… if not enough join, bots fill the table';L.tr.qwait='Oyuncu aranıyor… yeterli kişi gelmezse botlar oturur';L.de.qwait='Suche Spieler… fehlen welche, spielen Bots mit';
 L.en.leftB='{n} left – a bot plays instead';L.tr.leftB='{n} ayrıldı – yerine bot oynuyor';L.de.leftB='{n} ist gegangen – ein Bot spielt weiter';
+L.en.resT='Continue your last game?';L.tr.resT='Son oyununa devam et?';L.de.resT='Letztes Spiel fortsetzen?';
+L.en.resO='Continue your online game?';L.tr.resO='Online oyununa devam et?';L.de.resO='Online-Spiel fortsetzen?';
+L.en.resD='Round {r} – you can continue only once.';L.tr.resD='{r}. tur – sadece bir kez devam edebilirsin.';L.de.resD='Runde {r} – du kannst nur einmal fortsetzen.';
+L.en.resD1='A bot has been playing for you – you can come back once.';L.tr.resD1='Senin yerine bot oynadı – bir kez geri dönebilirsin.';L.de.resD1='Ein Bot hat für dich gespielt – du kannst einmal zurückkommen.';
+L.en.reconn='Connection lost – reconnecting… a bot plays for you';L.tr.reconn='Bağlantı koptu – yeniden bağlanılıyor… yerine bot oynuyor';L.de.reconn='Verbindung weg – verbinde neu… ein Bot spielt für dich';
+L.en.awayB='{n} lost connection – a bot plays until they are back';L.tr.awayB='{n} bağlantıyı kaybetti – dönene kadar bot oynuyor';L.de.awayB='{n} hat keine Verbindung – ein Bot spielt, bis er zurück ist';
+L.en.backB='{n} is back!';L.tr.backB='{n} geri döndü!';L.de.backB='{n} ist zurück!';
+L.en.hostAway='The host lost connection – waiting for them…';L.tr.hostAway='Masa sahibinin bağlantısı koptu – bekleniyor…';L.de.hostAway='Der Gastgeber hat keine Verbindung – warte…';
+L.en.gone='This table no longer exists';L.tr.gone='Bu masa artık yok';L.de.gone='Diesen Tisch gibt es nicht mehr';
 L.en.dnOn='Okey dönmek – waiting for the tile that replaces your Okey';L.tr.dnOn='Okey dönüyor – yerini tutacak taşı bekle';L.de.dnOn='Okey dönmek – warte auf den Ersatzstein';L.en.ok2='×2 – finished with the Okey! Everyone else’s leftovers count double';L.tr.ok2='×2 – Okey ile bitirdi! Diğerlerinin kalanları iki katı';L.de.ok2='×2 – mit dem Okey beendet! Die Reste der anderen zählen doppelt';L.en.place='Drag the new tile into your rack – or discard it';L.tr.place='Yeni taşı rafa sürükle – ya da at';L.de.place='Zieh den neuen Stein ins Brett – oder lege ihn ab';L.tr.fz='Bitir';L.de.fz='Hier<br>beenden';L.en.nofin='You can’t finish with this hand yet';L.tr.nofin='Eliniz henüz bitmiyor';L.de.nofin='Mit dieser Hand kannst du noch nicht beenden';L.tr.asrt='Otomatik diz';L.de.asrt='Auto-Sortieren';L.en.dbl='×2 – finished with a doubles hand! Anyone with fewer than 4 doubles gets 1000';L.en.mono='One color only! {n} ends the whole game – everyone else loses';L.tr.dbl='×2 – çift elle bitirdi! 4’ten az çifti olanlar 1000 alır';L.tr.mono='Tek renk! {n} oyunu bitirdi – herkes kaybetti';L.de.dbl='×2 – mit Doppel-Hand beendet! Wer weniger als 4 Doppel hat, bekommt 1000';L.de.mono='Nur eine Farbe! {n} beendet das ganze Spiel – alle anderen verlieren';
 function turn(){clearTimeout(S.tid);if(!S.done){S.t0=Date.now();const c_=S.cur;S.tid=setTimeout(isRem(c_)?()=>tmoR(c_):tmo,30000)}r();if(S.done)return;if(S.cur&&!isRem(S.cur))setTimeout(bot,diff=='hard'?1100+R(1200):diff=='easy'?2200+R(2200):1500+R(1500))}
 function tmo(){
@@ -341,7 +350,7 @@ const sc=h=>h.length>14?Math.min(...h.map((_,i)=>ev(h.filter((_,j)=>j!=i)))):ev(
 function pick(h){if(diff=='easy'&&Math.random()<.4){const c=h.map((t,i)=>i).filter(i=>!isW(h[i]));return c[R(c.length)]}const fin=h.findIndex((t,i)=>{const x=h.filter((_,j)=>j!=i);return solve(x)==0||isPH(x)});if(fin>=0)return fin;let bi=-1,mp=-1;h.forEach((t,i)=>{if(isW(t))return;const q=np(h.filter((_,j)=>j!=i));if(q>mp){mp=q;bi=i}});if(mp>=6&&bi>=0&&h.length>14&&diff!='easy')return bi;let b=0,bs=1e9;h.forEach((t,i)=>{const r_=h.filter((_,j)=>j!=i),s=ev(r_)+(isW(t)&&solve(r_)>0?1e4:0)+(diff=='hard'?dng(t):0);if(s<bs){bs=s;b=i}});return b}
 function fly(src,dst,t){sfx.whoosh();try{const a=document.querySelector(src),b=document.querySelector(dst),ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),f=document.createElement('div');f.innerHTML=t?T(t):'<div class="t bk"></div>';const k=f.firstChild;if(!k)return;k.style.cssText=`position:fixed;z-index:50;left:${ra.left+ra.width/2}px;top:${ra.top+ra.height/2}px;transform:translate(-50%,-50%);transition:left .7s ease,top .7s ease,transform .7s;pointer-events:none`;document.body.appendChild(k);requestAnimationFrame(()=>requestAnimationFrame(()=>{k.style.left=rb.left+rb.width/2+'px';k.style.top=rb.top+rb.height/2+'px';k.style.transform='translate(-50%,-50%) scale(.55)'}));setTimeout(()=>k.remove(),900)}catch(e){}}
 function bot(){
- if(S.done)return;const p=S.cur,h=S.h[p],pp=(p+3)%4;
+ if(S.done||isRem(S.cur))return;const p=S.cur,h=S.h[p],pp=(p+3)%4;
  if(S.sk[p])S.sk[p]=0;else{
   if(!S.dk.length)return endRound(-1);
   const t=S.pl[pp].at(-1);
@@ -473,7 +482,7 @@ function gMenu(){const nm=CUR>=0&&SONGS[CUR]?(SONGS[CUR].name||SONGS[CUR].file):
  modal(`<h2 style="margin:0 0 10px;color:#ffd35a">☰</h2>${row(MIG,'mig','togMI()')}${SONGS.length?`<div class="np">${tx('now')}: <b id="nowp">${MIG?nm:'–'}</b> <button class="grn" onclick="skipSong();gMenu()" ${MIG?'':'disabled style="opacity:.4"'}>⏭ ${tx('skip')}</button></div>`:`<div class="sl"><i>${tx('nos')}</i></div>`}${row(sfx.on,'snd','togS2()')}${vsl()}<br><button class="red" onclick="askLeave()">🚪 ${tx('leave')}</button> <button class="gold" onclick="hide()">OK</button>`)}
 function togMI(){MIG=!MIG;SS('kmi',MIG?'1':'0');musUpd();gMenu()}
 function togS2(){sfx.mute();gMenu()}
-function askLeave(){modal(`<h2 style="margin:0 0 12px;color:#ffd35a">${tx('sure')}</h2><button class="red" onclick="location.reload()">${tx('yes')}</button> <button class="grn" onclick="gMenu()">${tx('no')}</button>`)}
+function askLeave(){modal(`<h2 style="margin:0 0 12px;color:#ffd35a">${tx('sure')}</h2><button class="red" onclick="quitGame()">${tx('yes')}</button> <button class="grn" onclick="gMenu()">${tx('no')}</button>`)}
 
 // Gösterge (only for a çift hand): hold the other copy of the indicator, say "bende gösterge var" on your first turn,
 // later (6 pairs + your copy) say "göstergeye dönüyorum", wait one full round, then take the gösterge from the middle and finish with 7 pairs.
@@ -517,14 +526,14 @@ function endRound2(w,dbl,mono,ok2){
  else{
   const ord=mono?[w,...[0,1,2,3].filter(p=>p!=w)]:[0,1,2,3].sort((a,b)=>S.tot[a]-S.tot[b]||a-b),pr=mono?[1000,0,0,0]:[550,300,150,0],me=ord.indexOf(0);
   G.chips+=pr[me];upd();if(pr[me]){confetti();setTimeout(sfx.cheer,900)}else setTimeout(sfx.lose,900);
-  h+=`<b>${tx('rank')}:</b> ${ord.map((p,i)=>`${i+1}. ${N(p)}`).join(' · ')}<br>${pr[me]?tx('win',{c:pr[me]}):tx('lose')}<br><br><button class="gold" onclick="location.reload()">${tx('menu')}</button>`;
+  h+=`<b>${tx('rank')}:</b> ${ord.map((p,i)=>`${i+1}. ${N(p)}`).join(' · ')}<br>${pr[me]?tx('win',{c:pr[me]}):tx('lose')}<br><br><button class="gold" onclick="quitGame()">${tx('menu')}</button>`;S.over=1;clearSave();
  }
  setTimeout(()=>{r();modal(h)},700);
 }
 function r(){
  const c=S.cur,my=hand(0),can=!c&&!S.done&&!S.ow;
  const pl=p=>S.pl[p].length?T(S.pl[p].at(-1)):'<div class="t e"></div>';
- const nm=(p,x)=>`<div id="nm${p}" class="nm ${x} ${c==p&&!S.done?'on':''}">${N(p)}${p==0&&S.dn&&S.dn[0]?' 🔁':''}${p==0&&S.gd?' 🎯':p==0&&S.gv?' 📣':''}</div>`;
+ const nm=(p,x)=>`<div id="nm${p}" class="nm ${x} ${c==p&&!S.done?'on':''}">${N(p)}${p==0&&S.dn&&S.dn[0]?' 🔁':''}${p==0&&S.gd?' 🎯':p==0&&S.gv?' 📣':''}${NET.away&&NET.away[p]?' 💤':''}</div>`;
  const rows=[0,1].map(k=>`<div class="row">${S.rack.slice(k*13,k*13+13).map((t,i)=>{const id=k*13+i;return`<div class="s" data-i="${id}" style="--d:${id*35}ms">${t?T(t,(S.sel==id?'sel ':'')+(t.fl?'fd':'')):''}</div>`}).join('')}</div>`).join('');
  const el=S.t0?(Date.now()-S.t0)/1000:0,bar=(p,st,v)=>c==p&&S.t0&&!S.done?`<div class="tb${v?' tbv':''}" style="${st};animation-delay:-${el.toFixed(2)}s"></div>`:'';
  let best='';if(my.length>=14){const l=rl(),cf=cfH();best=cf>=0&&cf*2<l?`${tx('cft')}: <b>${cf}</b> ×2 → ${cf*20} ${tx('pts')}`:`${tx('best')}: <b>${l}</b> → ${l*10} ${tx('pts')}`}
@@ -589,7 +598,7 @@ function netSend(m){if(NET.ws&&NET.ws.readyState===1)NET.ws.send(JSON.stringify(
 function netConnect(){if(NET.ws&&NET.ws.readyState<2)return;let ws;try{ws=new WebSocket(NETURL)}catch(e){return netErr()}NET.ws=ws;
  ws.onopen=()=>{const q=NET.q;NET.q=[];q.forEach(m=>ws.send(JSON.stringify(m)))};
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}netMsg(m)};
- ws.onclose=()=>{const was=NET.on;NET.ws=null;if(was&&S&&!S.over){NET.on=0;modal(`<h2 style="margin:0 0 10px;color:#ffd35a">🌐</h2>${tx('neterr')}<br><br><button class="gold" onclick="location.reload()">${tx('menu')}</button>`)}};
+ ws.onclose=()=>{NET.ws=null;if(NET.on&&!NET.leaving&&S&&!S.over)netLost()};
  ws.onerror=()=>{if(!NET.on)netErr()}}
 function netErr(){if($('#lob'))$('#lobm').textContent=tx('neterr')}
 // ---------- lobby ----------
@@ -602,23 +611,30 @@ function netMenu(){modal(`<div id="lob"><h2 style="margin:0 0 10px;color:#ffd35a
 function netGo(k){const n=($('#lname').value||'').trim().slice(0,16);if(!n){$('#lname').focus();return}try{localStorage.setItem('kname',n)}catch(e){}
  const c=($('#lcode').value||'').trim().toUpperCase();if(k=='join'&&c.length!=4){$('#lcode').focus();return}
  NET.myName=n;$('#lobm').textContent=tx('conn');netConnect();netSend(k=='join'?{t:'join',code:c,name:n}:{t:k,name:n})}
-function netLeave(){if(NET.ws){netSend({t:'leave'});try{NET.ws.close()}catch(e){}}NET.ws=null;NET.on=0}
+function netLeave(){NET.leaving=1;if(NET.ws){netSend({t:'leave'});try{NET.ws.close()}catch(e){}}NET.ws=null;NET.on=0}
 function netRoom(m){NET.code=m.code;NET.seat=m.seat;NET.quick=m.quick;NET.names=m.names;if(NET.on)return;
  const seats=m.names.map((n,i)=>`<div class="seat${i==m.seat?' me':''}">${n?'👤 '+esc2(n):'🤖 '+tx('botL')}${i==0?' 👑':''}</div>`).join('');
  modal(`<div id="lob"><h2 style="margin:0 0 6px;color:#ffd35a">🌐 ${m.quick?tx('qm'):tx('codeL')+': <span class="code">'+m.code+'</span>'}</h2><div class="lmsg">${m.quick?tx('qwait'):tx('shareC')}</div>
  <div class="seats">${seats}</div>${m.seat==0&&!m.quick?`<button class="grn" onclick="netStart()">▶ ${tx('stG')}</button>`:`<div class="lmsg">⏳ ${tx('wtH')}</div>`}<br><button class="red" onclick="netLeave();hide()">✕</button></div>`)}
 function netMsg(m){
+ if(m.t=='token'){NET.token=m.token;return}
+ if(m.t=='rejoined')return netRejoined(m);
+ if(m.t=='err'&&m.e=='gone'){NET.on=0;sessClear();if(NET.host)clearSave();modal(`<h2 style="margin:0 0 10px;color:#ffd35a">🌐</h2>${tx('gone')}<br><br><button class="gold" onclick="location.reload()">${tx('menu')}</button>`);return}
+ if(m.t=='away'&&NET.host)return netAway(m.seat);
+ if(m.t=='back'&&NET.host)return netBack(m.seat);
+ if(m.t=='hostAway'&&NET.g){S&&(S.mk=['hostAway']);NET.ph='';S&&r();return}
+ if(m.t=='hostBack'&&NET.g){NET.ph='';NET.lastRack='';S&&S.net&&gRack();return}
  if(m.t=='room')return netRoom(m);
  if(m.t=='err'){if($('#lobm'))$('#lobm').textContent=tx(m.e);return}
  if(m.t=='autostart')return netStart();
- if(m.t=='started'){NET.on=1;NET.g=1;return}
+ if(m.t=='started'){NET.on=1;NET.g=1;sessSave();return}
  if(m.t=='hostLeft'){NET.on=0;S&&(S.over=1);clearInterval(S&&S.ai);modal(`<h2 style="margin:0 0 10px;color:#ffd35a">🌐</h2>${tx('hostLeft')}<br><br><button class="gold" onclick="location.reload()">${tx('menu')}</button>`);return}
  if(m.t=='left'&&NET.host)return netLeft(m.seat);
  if(m.t=='g'&&NET.host)return hAct(m.seat,m.d||{});
  if(m.t=='h'&&NET.g)return gMsg(m.d||{});
 }
 // ---------- host ----------
-function netStart(){if(NET.on)return;NET.on=1;NET.host=1;netSend({t:'start'});hide();
+function netStart(){if(NET.on)return;NET.on=1;NET.host=1;NET.away=[0,0,0,0];netSend({t:'start'});hide();sessSave();
  const taken=NET.names.filter(Boolean).map(x=>x.toLowerCase()),bots=POOL.filter(x=>!taken.includes(x.toLowerCase())).sort(()=>Math.random()-.5);NET.rem=[0,1,2,3].map(i=>i&&NET.names[i]?1:0);
  NM=['',...[1,2,3].map(i=>NET.names[i]||bots[i])];
  setTimeout(()=>musUpd(),50);G.chips-=250;upd();S={r:1,tot:[0,0,0,0]};$('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';newRound()}
@@ -631,7 +647,7 @@ function view(k){const R_=i=>(i-k+4)%4,A=l=>(l+k)%4;
  return {rid:S.rid,r:S.r,tot:[0,1,2,3].map(l=>S.tot[A(l)]),cur:R_(S.cur),ind:TJ(S.ind),ok:S.ok,dk:S.dk.length,pl:[0,1,2,3].map(l=>S.pl[A(l)].map(TJ)),
   hc:[0,1,2,3].map(l=>{const a=A(l);return a==0?hand(0).length:S.h[a].length}),my:S.h[k].map(TJ),sk:[0,1,2,3].map(l=>S.sk[A(l)]),dn:[0,1,2,3].map(l=>S.dn[A(l)]),
   ow:S.ow?{p:R_(S.ow.p),t:TJ(S.ow.t)}:null,done:S.done,fin:TJ(S.fin),gt:S.gt||0,el:S.t0?Date.now()-S.t0:0,tr:S.trR&&S.trR[k]?S.trR[k].id:null,
-  names:[0,1,2,3].map(l=>{const a=A(l);return l?(a==0?NET.myName:NM[a]):''}),arr:S.arr?{w:R_(S.arr.w),left:S.arr.end-Date.now()}:0}}
+  names:[0,1,2,3].map(l=>{const a=A(l);return l?(a==0?NET.myName:NM[a]):''}),arr:S.arr?{w:R_(S.arr.w),left:S.arr.end-Date.now()}:0,aw:[0,1,2,3].map(l=>NET.away&&NET.away[A(l)]?1:0)}}
 let netT=0;function netSched(){if(netT)return;netT=setTimeout(()=>{netT=0;if(!NET.host||!S||!S.h)return;for(let k=1;k<4;k++)if(NET.rem[k])netSend({t:'to',seat:k,d:{v:view(k)}})},40)}
 function netB(d,ex){for(let k=1;k<4;k++)if(NET.rem[k]&&k!==ex)netSend({t:'to',seat:k,d:typeof d=='function'?d(k):d})}
 function arrOf(p){const x=NETR[p]||{},h=S.h[p],by={};h.forEach(t=>by[t.id]=t);const a=Array(26).fill(null),u=new Set();
@@ -658,11 +674,11 @@ function netEnd(e){netB(k=>{const R_=i=>(i-k+4)%4,A=l=>(l+k)%4;return {e:'end',w
 function gMsg(d){if(d.v)return gApply(d.v);if(d.e=='say'){NET.rl=1;say(d.p,d.m);NET.rl=0;return}if(d.e=='end')return gEnd(d)}
 function gApply(v){
  if(!S||!S.net){NET.on=1;NET.g=1;S={net:1,r:0,rid:-1,tot:[0,0,0,0],rack:Array(26).fill(null),hold:null,h:[[],[],[],[]],pl:[[],[],[],[]],tk:[[],[],[],[]],dn:[0,0,0,0],sk:[0,0,0,0],mt:0,sel:null,mk:['wtH'],dk:[]};
-  hide();G.chips-=250;upd();$('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';setTimeout(()=>musUpd(),50)}
+  hide();if(!NET.noAnte){G.chips-=250;upd()}NET.noAnte=0;$('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';setTimeout(()=>musUpd(),50)}
  let fresh=0;if(v.rid!==S.rid){fresh=1;S.rid=v.rid;NET.TL={};S.rack=Array(26).fill(null);S.hold=null;S.intro=1;S.mt=v.cur==0?1:0;S.gv=0;S.gd=0;S.gt=0;S.fd0=0;S.done=0;S.pdn=null;S.tr=null;NET.pd=0;NET.arrSent=0;NET.ph='';hide();sfx.deal()}
  const TL=NET.TL,T_=x=>{if(!x)return null;let t=TL[x.id];if(!t){t=TL[x.id]={id:x.id,c:x.c,n:x.n};if(x.f)t.f=1}return t};
  const prevPl=S.pl.map(a=>a.length),prevCur=S.cur,prevOw=!!S.ow;
- S.r=v.r;S.tot=v.tot;S.ind=T_(v.ind);S.ok=v.ok;S.dk=Array(v.dk).fill(0);S.pl=v.pl.map(a=>a.map(T_));S.h=v.hc.map((n,i)=>i?Array(n).fill(0):[]);
+ NET.away=v.aw||[0,0,0,0];S.r=v.r;S.tot=v.tot;S.ind=T_(v.ind);S.ok=v.ok;S.dk=Array(v.dk).fill(0);S.pl=v.pl.map(a=>a.map(T_));S.h=v.hc.map((n,i)=>i?Array(n).fill(0):[]);
  S.cur=v.cur;S.sk=v.sk;S.dn=v.dn;S.done=v.done;S.fin=T_(v.fin);S.gt=v.gt;NM=v.names;S.ow=v.ow?{p:v.ow.p,t:T_(v.ow.t)}:null;S.t0=v.el?Date.now()-v.el:0;S.tr=v.tr!=null?TL[v.tr]||null:null;
  const mine=v.my.map(T_),set=new Set(mine);
  for(let i=0;i<26;i++)if(S.rack[i]&&!set.has(S.rack[i]))S.rack[i]=null;if(S.hold&&!set.has(S.hold))S.hold=null;
@@ -715,4 +731,51 @@ function gRack(){const ids=S.rack.map(t=>t?t.id:-1),hd=S.hold?S.hold.id:-1,k=ids
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+
+// ===================== SAVE / RESUME / RECONNECT =====================
+// The running game is saved all the time. After the app closes by accident you can continue ONCE.
+let NOSAVE=0,saveT=0;
+const LSg=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LSd=k=>{try{localStorage.removeItem(k)}catch(e){}};
+function clearSave(){LSd('ksave')}
+function sessSave(){LSs('knets',{code:NET.code,token:NET.token,host:NET.host?1:0,name:NET.myName||netName()})}
+function sessClear(){LSd('knets')}
+function quitGame(){clearSave();sessClear();netLeave();location.reload()}
+const SKIP={tid:1,ai:1,intro:1,sel:1};
+function serS(){const tiles={};const walk=v=>{if(!v||typeof v!='object')return;if(Array.isArray(v))return v.forEach(walk);if(typeof v.id=='number'&&'c' in v&&'n' in v){tiles[v.id]={id:v.id,c:v.c,n:v.n,f:v.f?1:0,fl:v.fl?1:0};return}Object.values(v).forEach(walk)};
+ const o={};for(const k in S)if(!SKIP[k])o[k]=S[k];walk(o);
+ const rep=v=>{if(!v||typeof v!='object')return v;if(Array.isArray(v))return v.map(rep);if(typeof v.id=='number'&&'c' in v&&'n' in v)return {$:v.id};const x={};for(const k in v)x[k]=rep(v[k]);return x};
+ return {tiles,S:rep(o)}}
+function deserS(d){const T={};for(const id in d.tiles){const t=d.tiles[id];T[id]={id:t.id,c:t.c,n:t.n};if(t.f)T[id].f=1;if(t.fl)T[id].fl=1}
+ const rv=v=>{if(!v||typeof v!='object')return v;if(Array.isArray(v))return v.map(rv);if(Object.keys(v).length==1&&'$' in v)return T[v.$]||null;const x={};for(const k in v)x[k]=rv(v[k]);return x};return rv(d.S)}
+function saveNow(){saveT=0;if(NOSAVE||!S||!S.h||S.over||NET.g)return;
+ try{const d=serS();d.v=1;d.NM=NM;d.diff=diff;d.time=Date.now();if(NET.on&&NET.host)d.net={code:NET.code,token:NET.token,myName:NET.myName,names:NET.names,wasHuman:NET.names.map(Boolean)};LSs('ksave',d)}catch(e){}}
+function schedSave(){if(!saveT)saveT=setTimeout(saveNow,400)}
+addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});addEventListener('pagehide',saveNow);
+// offer to continue on start-up
+setTimeout(()=>{const d=LSg('ksave'),g=LSg('knets');
+ if(d&&d.v==1&&d.S&&!d.S.over&&Date.now()-(d.time||0)<6*3600e3)return modal(`<h2 style="margin:0 0 8px;color:#ffd35a">${tx(d.net?'resO':'resT')}</h2>${tx('resD',{r:Math.min(d.S.r||1,11)})}<br><br><button class="grn" onclick="hide();resumeGame()">${tx('yes')}</button> <button class="red" onclick="clearSave();sessClear();hide()">${tx('no')}</button>`);
+ clearSave();if(g&&!g.host)return modal(`<h2 style="margin:0 0 8px;color:#ffd35a">${tx('resO')}</h2>${tx('resD1')}<br><br><button class="grn" onclick="hide();guestResume()">${tx('yes')}</button> <button class="red" onclick="sessClear();hide()">${tx('no')}</button>`);
+ sessClear()},600);
+function resumeGame(){const d=LSg('ksave');clearSave();if(!d)return;NOSAVE=1;
+ S=deserS(d);NM=d.NM;if(d.diff)setD(d.diff);
+ $('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';setTimeout(()=>musUpd(),50);
+ if(d.net){NET.on=1;NET.host=1;NET.code=d.net.code;NET.token=d.net.token;NET.myName=d.net.myName;NET.names=d.net.names;NET.rem=[0,0,0,0];NET.away=[0,0,0,0];NET.wasH=d.net.wasHuman;sessClear();netConnect();netSend({t:'rejoin',code:NET.code,token:NET.token})}
+ resumeFlow()}
+function resumeFlow(){clearTimeout(S.tid);clearInterval(S.ai);S.ow=null;
+ if(S.arr){S.arr.end=Date.now()+15000;S.ai=setInterval(arrTick,200);r();return}
+ if(S.done){r();if(S.r<11){S.r++;newRound()}return}
+ if(S.pdn){r();askDon(S.pdn.ok);return}
+ S.mk=S.cur?['turnOf',{n:NM[S.cur]}]:['yourTurn'];turn()}
+function guestResume(){const g=LSg('knets');sessClear();if(!g)return;NET.code=g.code;NET.token=g.token;NET.myName=g.name;NET.g=1;NET.noAnte=1;netConnect();netSend({t:'rejoin',code:g.code,token:g.token})}
+function netRejoined(m){NET.on=1;NET.leaving=0;NET.tries=0;NET.names=m.names||NET.names;
+ if(NET.host){const wh=NET.wasH||NET.names.map(Boolean);NET.rem=[0,1,2,3].map(i=>i&&wh[i]&&m.present[i]?1:0);NET.away=[0,1,2,3].map(i=>i&&wh[i]&&!m.present[i]?1:0);
+  if(S&&S.h){if(S.cur&&NET.rem[S.cur]&&!S.done){clearTimeout(S.tid);S.t0=Date.now();const k=S.cur;S.tid=setTimeout(()=>tmoR(k),30000)}r()}}
+ else{NET.g=1;NET.ph='';NET.lastRack='';if(S&&S.net){S.mk=['yourTurn'];gRack();r()}}}
+function netLost(){NET.tries=(NET.tries||0)+1;if(NET.tries>60){NET.on=0;modal(`<h2 style="margin:0 0 10px;color:#ffd35a">🌐</h2>${tx('neterr')}<br><br><button class="gold" onclick="quitGame()">${tx('menu')}</button>`);return}
+ if(S&&S.h){S.mk=['reconn'];NET.ph='';r()}NET.q=[];setTimeout(()=>{if(NET.on&&!NET.ws){netConnect();netSend({t:'rejoin',code:NET.code,token:NET.token})}},NET.tries<3?1000:3000)}
+function netAway(k){NET.rem[k]=0;(NET.away=NET.away||[0,0,0,0])[k]=1;if(!S||!S.h)return;S.mk=['awayB',{n:NM[k]}];if(S.arrD)S.arrD[k]=1;
+ if(S.cur==k&&!S.done&&!S.ow){clearTimeout(S.tid);setTimeout(bot,900)}r()}
+function netBack(k){NET.rem[k]=1;NET.away[k]=0;if(!S||!S.h)return;S.mk=['backB',{n:NM[k]}];
+ if(S.cur==k&&!S.done){clearTimeout(S.tid);S.t0=Date.now();S.tid=setTimeout(()=>tmoR(k),30000)}r()}
+(()=>{const o=window.r;window.r=function(...a){o(...a);if(S&&S.h&&!NET.g)schedSave()}})();
 </script></body></html>
