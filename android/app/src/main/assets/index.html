@@ -249,7 +249,7 @@ const lo=h=>h.length>14?Math.min(...h.map((_,i)=>solve(h.filter((_,j)=>j!=i)))):
 const hand=p=>p?S.h[p]:S.rack.filter(Boolean).concat(S.hold||[]);
 function start(){setTimeout(()=>musUpd(),50);NM=['',...POOL.slice().sort(()=>Math.random()-.5).slice(0,3)];G.chips-=250;upd();S={r:1,tot:[0,0,0,0]};$('#menu').style.display='none';$('#bar').style.display='none';$('#g').style.display='block';newRound()}
 function newRound(){
- if(!NET.on)NM=['',...POOL.slice().sort(()=>Math.random()-.5).slice(0,3)];
+ // bot names are picked once in start() and stay the same for all 11 rounds
  const d=[];for(let k=0;k<2;k++)for(let c=0;c<4;c++)for(let n=1;n<=13;n++)d.push({c,n});
  d.push({c:0,n:0,f:1},{c:0,n:0,f:1});d.forEach((t,i)=>t.id=i);S.rid=(S.rid||0)+1;S.trR=[];S.arrD=null;
  for(let i=d.length-1;i>0;i--){const j=R(i+1);[d[i],d[j]]=[d[j],d[i]]}
