@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamalak Okey – İndir / Download</title>
+<meta name="description" content="Kamalak Okey – köyümüzün okey oyunu. Android için indir veya tarayıcıda oyna.">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5/700.css');
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Fredoka,"Trebuchet MS",Verdana,sans-serif;color:#fff;
+background:radial-gradient(ellipse at 50% 20%,rgba(120,255,170,.25),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 14px),#13704a}
+.wrap{max-width:860px;margin:0 auto;padding:58px 18px 40px;text-align:center}
+.lang{position:absolute;top:12px;right:12px;display:flex;gap:6px}.lang button{font:inherit;font-weight:700;border:2px solid #8a6a42;background:#5a3a22;color:#fff;border-radius:10px;padding:4px 10px;cursor:pointer}.lang button.on{background:linear-gradient(#ffd35a,#e08a00);color:#4a2a00;border-color:#fff3c4}
+.tiles{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.t{width:54px;height:72px;background:linear-gradient(#fffaf0,#efe4c8);border-radius:9px;box-shadow:0 4px 0 #b9a77c,0 8px 12px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:36px;line-height:1}
+.t i{width:13px;height:13px;border-radius:50%;margin-top:4px}
+h1{font-size:clamp(56px,13vw,104px);margin:4px 0 0;color:#ffd35a;letter-spacing:6px;text-shadow:0 2px 0 #fff3c4,0 6px 0 #b06a00,0 9px 0 #7a4400,0 14px 18px rgba(0,0,0,.5)}
+p.sub{font-size:19px;opacity:.92;margin:8px 0 26px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+a.b{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:700;text-decoration:none;color:#fff;padding:16px 30px;border-radius:18px;border:3px solid #d8ffd0;background:linear-gradient(#6af07a,#22a83f 55%,#178a30);box-shadow:0 5px 0 #0c5a1e,0 10px 16px rgba(0,0,0,.4)}
+a.b.blue{border-color:#d0e8ff;background:linear-gradient(#5ab8ff,#1f66e0 55%,#174ea8);box-shadow:0 5px 0 #0c2f6a,0 10px 16px rgba(0,0,0,.4)}
+a.b small{display:block;font-size:13px;opacity:.85;font-weight:400}
+.card{background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.12);border-radius:18px;padding:18px 22px;margin-top:26px;text-align:left}
+.card h2{margin:0 0 8px;color:#ffd35a;font-size:22px}.card ol,.card ul{margin:0;padding-left:22px;line-height:1.6;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px}
+.f{background:rgba(0,0,0,.22);border-radius:14px;padding:14px;font-size:15px}.f b{display:block;font-size:18px;color:#ffd35a;margin-bottom:4px}
+footer{margin-top:30px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="lang"><button data-l="tr" class="on">TR</button><button data-l="de">DE</button><button data-l="en">EN</button></div>
+<div class="wrap">
+ <div class="tiles"><div class="t" style="color:#e0a000">K<i style="background:#e0a000"></i></div><div class="t" style="color:#d62828">A<i style="background:#d62828"></i></div><div class="t" style="color:#1f66e0">M<i style="background:#1f66e0"></i></div><div class="t" style="color:#222">A<i style="background:#222"></i></div><div class="t" style="color:#e0a000">L<i style="background:#e0a000"></i></div><div class="t" style="color:#d62828">A<i style="background:#d62828"></i></div><div class="t" style="color:#1f66e0">K<i style="background:#1f66e0"></i></div></div>
+ <h1>OKEY</h1>
+ <p class="sub" data-k="sub"></p>
+ <div class="btns">
+  <a class="b" href="KamalakOkey.apk" download><span>📱</span><span><span data-k="dl"></span><small data-k="dls"></small></span></a>
+  <a class="b blue" href="play/"><span>🌐</span><span><span data-k="pl"></span><small data-k="pls"></small></span></a>
+ </div>
+ <div class="card"><h2 data-k="howT"></h2><ol data-k="how"></ol></div>
+ <div class="grid">
+  <div class="f"><b data-k="f1"></b><span data-k="f1d"></span></div>
+  <div class="f"><b data-k="f2"></b><span data-k="f2d"></span></div>
+  <div class="f"><b data-k="f3"></b><span data-k="f3d"></span></div>
+  <div class="f"><b data-k="f4"></b><span data-k="f4d"></span></div>
+ </div>
+ <footer>Kamalak Okey · <span data-k="foot"></span></footer>
+</div>
+<script>
+const L={
+tr:{sub:'Köyümüzün okey oyunu – kendi puan sistemiyle, botlara karşı ya da arkadaşlarınla online.',dl:'Android için indir',dls:'APK · ücretsiz',pl:'Tarayıcıda oyna',pls:'İndirmeden hemen oyna',howT:'Telefona nasıl yüklenir?',
+how:'<li>Yukarıdaki <b>Android için indir</b> butonuna bas.</li><li>İndirilen <b>KamalakOkey.apk</b> dosyasını aç.</li><li>Sorulursa <b>“Bilinmeyen uygulamaları yükle”</b> iznini ver.</li><li><b>Yükle</b>’ye bas – bitti! Güncelleme için yeni sürümü aynı şekilde üstüne yükle.</li>',
+f1:'🌐 Online',f1d:'Masa aç, kodu arkadaşlarınla paylaş ya da hızlı oyunla rastgele oyuncularla oyna. Boş yerlere bot oturur.',f2:'🤖 Botlar',f2d:'Kolay, normal ve zor botlara karşı oyna.',f3:'🎯 Kamalak kuralları',f3d:'Çift, gösterge, okey dönmek, okeye dönmek, 1000 cezası ve çip sistemi.',f4:'🎵 Kendi müziğin',f4d:'Kendi şarkılarını ekle, menüde ya da oyun içinde dinle.',foot:'Ücretsiz, reklamsız.'},
+de:{sub:'Das Okey-Spiel aus unserem Dorf – mit eigenem Punktesystem, gegen Bots oder online mit Freunden.',dl:'Für Android herunterladen',dls:'APK · kostenlos',pl:'Im Browser spielen',pls:'Sofort spielen, ohne Download',howT:'So installierst du es aufs Handy',
+how:'<li>Tippe oben auf <b>Für Android herunterladen</b>.</li><li>Öffne die heruntergeladene Datei <b>KamalakOkey.apk</b>.</li><li>Wenn gefragt, erlaube <b>„Unbekannte Apps installieren“</b>.</li><li>Tippe auf <b>Installieren</b> – fertig! Updates installierst du genauso darüber.</li>',
+f1:'🌐 Online',f1d:'Tisch erstellen und Code teilen oder per Schnellspiel mit zufälligen Spielern. Leere Plätze bekommen Bots.',f2:'🤖 Bots',f2d:'Gegen leichte, normale und schwere Bots spielen.',f3:'🎯 Kamalak-Regeln',f3d:'Çift, Gösterge, Okey dönmek, Okeye dönmek, 1000er-Strafe und Chips.',f4:'🎵 Deine Musik',f4d:'Eigene Songs hinzufügen und im Menü oder im Spiel hören.',foot:'Kostenlos, ohne Werbung.'},
+en:{sub:'The Okey game from our village – with its own scoring, against bots or online with friends.',dl:'Download for Android',dls:'APK · free',pl:'Play in the browser',pls:'Play right away, no download',howT:'How to install it on your phone',
+how:'<li>Tap <b>Download for Android</b> above.</li><li>Open the downloaded <b>KamalakOkey.apk</b>.</li><li>If asked, allow <b>“Install unknown apps”</b>.</li><li>Tap <b>Install</b> – done! To update, install the new version the same way.</li>',
+f1:'🌐 Online',f1d:'Create a table and share the code, or quick-match with random players. Bots fill empty seats.',f2:'🤖 Bots',f2d:'Play against easy, normal and hard bots.',f3:'🎯 Kamalak rules',f3d:'Çift, gösterge, okey dönmek, okeye dönmek, the 1000 penalty and chips.',f4:'🎵 Your music',f4d:'Add your own songs and play them in the menu or in-game.',foot:'Free, no ads.'}};
+function setL(l){document.documentElement.lang=l;document.querySelectorAll('[data-k]').forEach(e=>e.innerHTML=L[l][e.dataset.k]);document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));try{localStorage.setItem('kl',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+let l='tr';try{l=localStorage.getItem('kl')||((navigator.language||'').startsWith('de')?'de':(navigator.language||'').startsWith('en')?'en':'tr')}catch(e){}setL(L[l]?l:'tr');
+</script>
+</body>
+</html>
