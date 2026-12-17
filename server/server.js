@@ -37,7 +37,7 @@ function leave(ws) {
 }
 
 const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'content-type': 'text/plain', 'access-control-allow-origin': '*' });
+  res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' });
   res.end('Kamalak Okey server OK · tables: ' + rooms.size);
 });
 const wss = new WebSocketServer({ server, maxPayload: 64 * 1024 });
