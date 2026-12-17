@@ -64,7 +64,17 @@ wss.on('connection', ws => {
         if (r) leave(ws);
         const x = rooms.get(String(m.code || '').toUpperCase().trim());
         if (!x || x.quick) return send(ws, { t: 'err', e: 'nocode' });
-        if (x.started) return send(ws, { t: 'err', e: 'started' });
+        if (x.started) {                // a player who dropped out can take their seat back with the code and the same name
+          const nm = clean(m.name).toLowerCase();
+          const i = x.names.findIndex((n, k) => k > 0 && x.tokens[k] && n && n.toLowerCase() === nm && (x.away[k] || !x.seats[k]));
+          if (i < 0) return send(ws, { t: 'err', e: 'started' });
+          const old = x.seats[i]; if (old && old !== ws) { old.room = null; try { old.terminate(); } catch {} }
+          x.tokens[i] = crypto.randomBytes(12).toString('hex'); x.seats[i] = ws; x.away[i] = false; ws.room = x; ws.seat = i;
+          send(ws, { t: 'token', token: x.tokens[i] });
+          send(ws, { t: 'rejoined', seat: i, code: x.code, names: x.names, present: x.seats.map(Boolean) });
+          send(x.seats[0], { t: 'back', seat: i });
+          return;
+        }
         if (!seatIn(x, ws, m.name)) send(ws, { t: 'err', e: 'full' });
         break;
       }

@@ -12,7 +12,7 @@ button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:.6em 1.3
 .lg button{padding:.2em .7em;font-size:13px;background:#5b3a2a;margin-left:4px}.lg button.on{background:linear-gradient(#ffc93c,#e08a00)}
 #menu{height:calc(100% - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(#14684a,#0a2f22)}
 h1{margin:0;font-size:clamp(30px,7vw,64px);color:#ffd35a;text-shadow:0 4px 0 #7a4a00;letter-spacing:2px}
-#g{position:fixed;inset:0;display:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 4px),radial-gradient(#2fb06a,#14803f)}
+#g{touch-action:none;position:fixed;inset:0;display:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 4px),radial-gradient(#2fb06a,#14803f)}
 .t{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:var(--w);height:calc(var(--w)*1.4);background:linear-gradient(#faf4e0,#ebe1c0);border-radius:6px;box-shadow:0 3px 0 #b3a47a,0 5px 7px rgba(0,0,0,.35);color:#222;box-sizing:border-box;vertical-align:top;position:relative}
 .t b{font-size:calc(var(--w)*.72);line-height:1;font-weight:900}
 .t i{width:calc(var(--w)*.26);height:calc(var(--w)*.26);border-radius:50%;margin-top:calc(var(--w)*.08);box-shadow:0 0 0 calc(var(--w)*.05) #faf4e0,0 0 0 calc(var(--w)*.085) rgba(0,0,0,.2)}
@@ -314,7 +314,7 @@ L.en.botL='Bot';L.tr.botL='Bot';L.de.botL='Bot';
 L.en.conn='Connecting… the server can take up to a minute to wake up';L.tr.conn='Bağlanıyor… sunucunun uyanması bir dakika sürebilir';L.de.conn='Verbinde… der Server braucht evtl. bis zu einer Minute zum Aufwachen';
 L.en.nocode='No table with this code';L.tr.nocode='Bu kodla masa yok';L.de.nocode='Kein Tisch mit diesem Code';
 L.en.full='This table is full';L.tr.full='Masa dolu';L.de.full='Der Tisch ist voll';
-L.en.started='This game has already started';L.tr.started='Oyun zaten başladı';L.de.started='Das Spiel läuft schon';
+L.en.started='This game has already started – to get back in, use the same name you played with';L.tr.started='Oyun zaten başladı – geri dönmek için oynadığın ismi kullan';L.de.started='Das Spiel läuft schon – um wieder reinzukommen, nimm denselben Namen';
 L.en.hostLeft='The host left the table';L.tr.hostLeft='Masa sahibi ayrıldı';L.de.hostLeft='Der Gastgeber hat den Tisch verlassen';
 L.en.neterr='Could not connect to the server';L.tr.neterr='Sunucuya bağlanılamadı';L.de.neterr='Keine Verbindung zum Server';
 L.en.shareC='Share this code with your friends – empty seats are filled with bots';L.tr.shareC='Bu kodu arkadaşlarınla paylaş – boş yerlere bot oturur';L.de.shareC='Teile den Code mit deinen Freunden – leere Plätze bekommen Bots';
@@ -329,6 +329,7 @@ L.en.awayB='{n} lost connection – a bot plays until they are back';L.tr.awayB=
 L.en.backB='{n} is back!';L.tr.backB='{n} geri döndü!';L.de.backB='{n} ist zurück!';
 L.en.hostAway='The host lost connection – waiting for them…';L.tr.hostAway='Masa sahibinin bağlantısı koptu – bekleniyor…';L.de.hostAway='Der Gastgeber hat keine Verbindung – warte…';
 L.en.gone='This table no longer exists';L.tr.gone='Bu masa artık yok';L.de.gone='Diesen Tisch gibt es nicht mehr';
+L.en.recon='Reconnect';L.tr.recon='Tekrar bağlan';L.de.recon='Neu verbinden';
 L.en.dnOn='Okey dönmek – waiting for the tile that replaces your Okey';L.tr.dnOn='Okey dönüyor – yerini tutacak taşı bekle';L.de.dnOn='Okey dönmek – warte auf den Ersatzstein';L.en.ok2='×2 – finished with the Okey! Everyone else’s leftovers count double';L.tr.ok2='×2 – Okey ile bitirdi! Diğerlerinin kalanları iki katı';L.de.ok2='×2 – mit dem Okey beendet! Die Reste der anderen zählen doppelt';L.en.place='Drag the new tile into your rack – or discard it';L.tr.place='Yeni taşı rafa sürükle – ya da at';L.de.place='Zieh den neuen Stein ins Brett – oder lege ihn ab';L.tr.fz='Bitir';L.de.fz='Hier<br>beenden';L.en.nofin='You can’t finish with this hand yet';L.tr.nofin='Eliniz henüz bitmiyor';L.de.nofin='Mit dieser Hand kannst du noch nicht beenden';L.tr.asrt='Otomatik diz';L.de.asrt='Auto-Sortieren';L.en.dbl='×2 – finished with a doubles hand! Anyone with fewer than 4 doubles gets 1000';L.en.mono='One color only! {n} ends the whole game – everyone else loses';L.tr.dbl='×2 – çift elle bitirdi! 4’ten az çifti olanlar 1000 alır';L.tr.mono='Tek renk! {n} oyunu bitirdi – herkes kaybetti';L.de.dbl='×2 – mit Doppel-Hand beendet! Wer weniger als 4 Doppel hat, bekommt 1000';L.de.mono='Nur eine Farbe! {n} beendet das ganze Spiel – alle anderen verlieren';
 function turn(){clearTimeout(S.tid);if(!S.done){S.t0=Date.now();const c_=S.cur;S.tid=setTimeout(isRem(c_)?()=>tmoR(c_):tmo,30000)}r();if(S.done)return;if(S.cur&&!isRem(S.cur))setTimeout(bot,diff=='hard'?1100+R(1200):diff=='easy'?2200+R(2200):1500+R(1500))}
 function tmo(){
@@ -478,8 +479,8 @@ function selS(f){MSEL=f;SS('kms',f);musUpd(1);setO()}
 function togM(){MUS=!MUS;SS('km',MUS?'1':'0');musUpd();setO()}
 function togS(){sfx.mute();setO()}
 // in-game menu (☰)
-function gMenu(){const nm=CUR>=0&&SONGS[CUR]?(SONGS[CUR].name||SONGS[CUR].file):'–';
- modal(`<h2 style="margin:0 0 10px;color:#ffd35a">☰</h2>${row(MIG,'mig','togMI()')}${SONGS.length?`<div class="np">${tx('now')}: <b id="nowp">${MIG?nm:'–'}</b> <button class="grn" onclick="skipSong();gMenu()" ${MIG?'':'disabled style="opacity:.4"'}>⏭ ${tx('skip')}</button></div>`:`<div class="sl"><i>${tx('nos')}</i></div>`}${row(sfx.on,'snd','togS2()')}${vsl()}<br><button class="red" onclick="askLeave()">🚪 ${tx('leave')}</button> <button class="gold" onclick="hide()">OK</button>`)}
+function gMenu(){const tc=NET.on&&NET.code?`<div class="lmsg">🌐 ${tx('codeL')}: <b>${NET.code}</b></div>`:'';const nm=CUR>=0&&SONGS[CUR]?(SONGS[CUR].name||SONGS[CUR].file):'–';
+ modal(`<h2 style="margin:0 0 10px;color:#ffd35a">☰</h2>${tc}${row(MIG,'mig','togMI()')}${SONGS.length?`<div class="np">${tx('now')}: <b id="nowp">${MIG?nm:'–'}</b> <button class="grn" onclick="skipSong();gMenu()" ${MIG?'':'disabled style="opacity:.4"'}>⏭ ${tx('skip')}</button></div>`:`<div class="sl"><i>${tx('nos')}</i></div>`}${row(sfx.on,'snd','togS2()')}${vsl()}<br><button class="red" onclick="askLeave()">🚪 ${tx('leave')}</button> <button class="gold" onclick="hide()">OK</button>`)}
 function togMI(){MIG=!MIG;SS('kmi',MIG?'1':'0');musUpd();gMenu()}
 function togS2(){sfx.mute();gMenu()}
 function askLeave(){modal(`<h2 style="margin:0 0 12px;color:#ffd35a">${tx('sure')}</h2><button class="red" onclick="quitGame()">${tx('yes')}</button> <button class="grn" onclick="gMenu()">${tx('no')}</button>`)}
@@ -545,7 +546,7 @@ function r(){
  <button id="mb" onclick="gMenu()">☰</button><button id="eb" onclick="event.stopPropagation();emoT()">😂</button><button id="mt" onclick="setO()">⚙️</button>
  <div id="msg">${S.arr?'':tx(...S.mk)}</div>${S.arr?`<div id="arr"><b>${S.arr.w>=0?tx('arrH',{n:N(S.arr.w)}):tx('arrE')}</b><br>${tx('arrI')} <b id="arrt">${Math.max(0,Math.ceil((S.arr.end-Date.now())/1000))}</b>s<div class="abar"><div id="arrb" style="transform:scaleX(${Math.max(0,(S.arr.end-Date.now())/15000)})"></div></div><button class="grn" onclick="arrDone()">${tx('arrD')}</button></div>`:''}
  <div class="ab pp" id="pl3" style="left:15vw;top:73%"><span class="${can&&my.length==14&&S.pl[3].length?'glow':''}" data-dr="1">${pl(3)}</span></div><div class="dk" style="left:9vw;top:46%">${S.h[3].length}<br>${tx('tiles')}</div>
- <div class="ab pp" id="pl1" style="right:15vw;top:9%">${pl(1)}</div><div class="dk" style="right:9vw;top:46%">${S.h[1].length}<br>${tx('tiles')}</div>
+ <div class="ab pp" id="pl1" style="right:15vw;top:max(9%,64px)">${pl(1)}</div><div class="dk" style="right:9vw;top:46%">${S.h[1].length}<br>${tx('tiles')}</div>
  <div class="ab pp" id="pl2" style="left:15vw;top:11%">${pl(2)}</div><div class="dk" style="left:33%;top:1.5vh">${S.h[2].length}<br>${tx('tiles')}</div>
  <div id="c"><div>${S.gt?'<div class="t e"></div>':T(S.ind)}<div class="cl">${tx('ind')}</div></div><div><div id="fz" onclick="if(S.sel!=null){fin0(S.sel);S.sel=null;r()}">${S.fin?T(S.fin):tx('fz')}</div></div><div><span class="${can&&my.length==14?'glow':''}" data-dr="0"><div class="t bk"><b style="font-size:calc(var(--w)*.35);color:#8a7a50">${S.dk.length}</b></div></span><div class="cl">${tx('deck')}</div></div><div id="hold" class="hs">${S.hold?T(S.hold):''}</div></div>
  <div style="position:absolute;left:50%;top:calc(var(--ct,44%) + var(--w)*.7);transform:translateX(-50%);font-size:13px;text-align:center">${tx('okeyIs')}: <b style="color:${S.ok.c==3?'#fff':C[S.ok.c]};background:rgba(0,0,0,.25);padding:1px 8px;border-radius:8px">${L[lang].col[S.ok.c]} ${S.ok.n}</b></div>
@@ -557,7 +558,7 @@ function r(){
 }
 let D=null,LT={i:-1,t:0};
 $('#g').addEventListener('pointerdown',e=>{
- if(!S||S.done)return;
+ killFl();if(!S||S.done)return;
  const dr=e.target.closest('[data-dr]'),hd=e.target.closest('#hold');
  if(dr&&!S.hold)draw(+dr.dataset.dr);
  if((dr||hd)&&S.hold){const el=document.querySelector('#hold .t');if(el)D={hold:1,dk:!!dr,x:e.clientX,y:e.clientY,m:0,el};e.preventDefault();return}
@@ -572,8 +573,11 @@ addEventListener('pointermove',e=>{
   const z=document.elementFromPoint(e.clientX,e.clientY);const dz=$('#dz'),fz=$('#fz');if(dz)dz.classList.toggle('hot',!!(z&&z.closest('#dz')));if(fz)fz.classList.toggle('hot',!!(z&&z.closest('#fz')));
   document.querySelectorAll('.s.pl,.s.pr').forEach(x=>x.classList.remove('pl','pr'));const sl=z&&z.closest('.s');if(sl&&S.rack[+sl.dataset.i]&&(D.hold||+sl.dataset.i!=D.i)){const q=zn(sl,e.clientX);if(q)sl.classList.add(q<0?'pl':'pr')}}
 });
+const killFl=()=>document.querySelectorAll('#fl').forEach(e=>e.remove());
+addEventListener('pointercancel',()=>{if(D){if(D.el)D.el.style.opacity='';D=null}killFl();if(S&&S.h)r()});
+addEventListener('blur',()=>{if(D){D=null;killFl();if(S&&S.h)r()}});
 addEventListener('pointerup',e=>{
- if(!D)return;const d=D;D=null;
+ if(!D){killFl();return}const d=D;D=null;
  if(d.hold){if(!d.m){if(!d.dk)placeHold();return}d.fl.remove();const z=document.elementFromPoint(e.clientX,e.clientY),sl=z&&z.closest('.s');if(z&&z.closest('#pl3')&&S.hold===S.tr)putBack();else if(z&&z.closest('#fz'))finH();else if(z&&z.closest('#dz'))disH();else if(sl)placeHold(+sl.dataset.i,zn(sl,e.clientX));else r();return}
  if(!d.m){const n=Date.now();if(LT.i==d.i&&n-LT.t<350&&isW(S.rack[d.i])){S.rack[d.i].fl=!S.rack[d.i].fl;sfx.flip();S.sel=null;LT={i:-1,t:0};r()}else{LT={i:d.i,t:n};slot(d.i)}return}
  d.fl.remove();
@@ -767,11 +771,11 @@ function resumeFlow(){clearTimeout(S.tid);clearInterval(S.ai);S.ow=null;
  if(S.pdn){r();askDon(S.pdn.ok);return}
  S.mk=S.cur?['turnOf',{n:NM[S.cur]}]:['yourTurn'];turn()}
 function guestResume(){const g=LSg('knets');sessClear();if(!g)return;NET.code=g.code;NET.token=g.token;NET.myName=g.name;NET.g=1;NET.noAnte=1;netConnect();netSend({t:'rejoin',code:g.code,token:g.token})}
-function netRejoined(m){NET.on=1;NET.leaving=0;NET.tries=0;NET.names=m.names||NET.names;
+function netRejoined(m){NET.on=1;NET.leaving=0;NET.tries=0;NET.code=m.code||NET.code;if(!NET.host&&!(S&&S.net))NET.noAnte=1;if($('#lob'))hide();setTimeout(sessSave,50);NET.names=m.names||NET.names;
  if(NET.host){const wh=NET.wasH||NET.names.map(Boolean);NET.rem=[0,1,2,3].map(i=>i&&wh[i]&&m.present[i]?1:0);NET.away=[0,1,2,3].map(i=>i&&wh[i]&&!m.present[i]?1:0);
   if(S&&S.h){if(S.cur&&NET.rem[S.cur]&&!S.done){clearTimeout(S.tid);S.t0=Date.now();const k=S.cur;S.tid=setTimeout(()=>tmoR(k),30000)}r()}}
  else{NET.g=1;NET.ph='';NET.lastRack='';if(S&&S.net){S.mk=['yourTurn'];gRack();r()}}}
-function netLost(){NET.tries=(NET.tries||0)+1;if(NET.tries>60){NET.on=0;modal(`<h2 style="margin:0 0 10px;color:#ffd35a">🌐</h2>${tx('neterr')}<br><br><button class="gold" onclick="quitGame()">${tx('menu')}</button>`);return}
+function netLost(){NET.tries=(NET.tries||0)+1;if(NET.tries>40){modal(`<h2 style="margin:0 0 10px;color:#ffd35a">🌐</h2>${tx('neterr')}<br>${tx('codeL')}: <b>${NET.code}</b><br><br><button class="grn" onclick="hide();NET.tries=0;netLost()">🔄 ${tx('recon')}</button> <button class="gold" onclick="quitGame()">${tx('menu')}</button>`);return}
  if(S&&S.h){S.mk=['reconn'];NET.ph='';r()}NET.q=[];setTimeout(()=>{if(NET.on&&!NET.ws){netConnect();netSend({t:'rejoin',code:NET.code,token:NET.token})}},NET.tries<3?1000:3000)}
 function netAway(k){NET.rem[k]=0;(NET.away=NET.away||[0,0,0,0])[k]=1;if(!S||!S.h)return;S.mk=['awayB',{n:NM[k]}];if(S.arrD)S.arrD[k]=1;
  if(S.cur==k&&!S.done&&!S.ow){clearTimeout(S.tid);setTimeout(bot,900)}r()}
